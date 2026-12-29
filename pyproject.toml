@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatching>=1.25.0"]
+build-backend = "hatchling.build"
+[project]
+name = "ragxt"
+dynamic  = "A local-fist Rag optimization , multi-metric evaluation and benchmarking framework"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">= 3.7"
+authors = [{ name  = "Your Name", email = "you@example.com"}]
+keywords = ["rag","evaluation","benchmarking" ,"automl","llm",,"pareto"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apace Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    ""
+]
