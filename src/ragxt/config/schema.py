@@ -1,0 +1,1 @@
+"""Pydantic schema defining a Verirag experiment configuration."""

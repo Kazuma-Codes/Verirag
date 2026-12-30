@@ -1,19 +1,80 @@
 [build-system]
-requires = ["hatching>=1.25.0"]
+requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
+
 [project]
 name = "ragxt"
-dynamic  = "A local-fist Rag optimization , multi-metric evaluation and benchmarking framework"
+dynamic = ["version"]
+description = "A local-first RAG optimization, multi-metric evaluation, and benchmarking framework."
 readme = "README.md"
-license = {text = "Apache-2.0"}
-requires-python = ">= 3.7"
-authors = [{ name  = "Your Name", email = "you@example.com"}]
-keywords = ["rag","evaluation","benchmarking" ,"automl","llm",,"pareto"]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["rag", "evaluation", "benchmarking", "automl", "llm", "pareto"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apace Software License",
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    ""
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "PyYAML>=6.0.1",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.38.0",
+    "pandas>=2.2.0",
+    "plotly>=5.22.0",
+]
+openai = [
+    "openai>=1.40.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "types-PyYAML>=6.0.12",
+]
+all = ["ragxt[ui,openai,dev]"]
+
+[project.scripts]
+ragxt = "ragxt.cli:app"
+
+[tool.hatch.version]
+path = "src/ragxt/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragxt"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+packages = ["ragxt"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: fast isolated unit tests",
+    "integration: cross-module pipeline tests",
+    "functional: end-to-end CLI smoke tests",
 ]
